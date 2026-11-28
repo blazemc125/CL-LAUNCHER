@@ -94,6 +94,33 @@ The whole launcher is **forced landscape (horizontal)** — a PC-style interface
 
 ---
 
+## Security & safe downloading
+
+Read **[SECURITY.md](SECURITY.md)** for the full picture. Short version:
+
+- The APK is signed with a dedicated **RSA-4096** release certificate using APK
+  Signature Scheme **v1 + v2 + v3** — no debug key, no key committed with a
+  hardcoded password.
+- Every release ships a **`SHA256SUMS.txt`**. Verify before installing:
+  ```bash
+  sha256sum -c SHA256SUMS.txt
+  apksigner verify --print-certs CLEAVE-Launcher-*-release.apk
+  ```
+- Permissions the app asks for: internet, network state, optional notifications,
+  front-service (long downloads / running game), vibrate, legacy storage on
+  Android 9 and below, and **opt-in** microphone for voice-chat mods.
+- **Not** requested: install-packages, overlay, accessibility, all-files access,
+  query-all-packages, contacts/SMS/call-log, location, usage stats.
+- Cleartext HTTP is **disabled**; backups are **disabled** so account tokens
+  cannot be extracted from the device.
+- No analytics, ads, or telemetry.
+
+> **Android will still show an "install from unknown apps" confirmation** — that
+> is the system protecting you and it is correct. **Never** disable Play Protect
+> to install any app, including this one. Play Protect warnings for new
+> sideloaded apps can only be fully resolved by distributing through Google
+> Play, which this project does not do.
+
 ## Build from source
 
 Requirements: JDK 17, Android SDK platform 34, build-tools 34.0.0, NDK 27.3.13750724.

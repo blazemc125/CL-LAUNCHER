@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CLEAVE Launcher network policy.
+
+  Everything the launcher talks to is HTTPS: Mojang/Microsoft auth, the version
+  manifest, Modrinth/CurseForge, GitHub update checks and release downloads.
+  Cleartext is therefore disabled app-wide, which also matches the default for
+  targetSdk 34 and keeps the APK free of the "insecure traffic" heuristic that
+  security scanners flag.
+
+  Do NOT add a broad <base-config cleartextTrafficPermitted="true"> here. A local
+  mod server on plain HTTP can instead be reached through the per-domain
+  exceptions below, which stay scoped to loopback only.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Loopback only: local mod servers / dev tooling on the same device. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">[::1]</domain>
+    </domain-config>
+</network-security-config>

@@ -37,12 +37,15 @@ public final class CsClientCatalog {
 
     public static List<VersionEntry> fetchLatestByMinecraft() {
         List<VersionEntry> out=new ArrayList<>();
-        out.add(bundled("1.21.11","1.0.0+1.21.11","0.18.2","cs-client-V1+1.21.11.jar","feabbf0d172834cba3eba8ba30ce724d820730946ed9d1f282ef9940491a4f17"));
-        out.add(bundled("26.1","1.0.0+26.1","0.19.3","cs-client-V1+26.1.jar","a75474425f54130fbea228a82c31eea64f89161c970f69c6108b01e810446a62"));
-        out.add(bundled("26.2","1.0.0+26.2","0.19.3","cs-client-V1+26.2.jar","8c1f9a45205dbba8d2df41553a1adeb4be7a2c7f244df7248eb3b91ac35a6365"));
+        // Names + SHA-256 must match the jars actually shipped in assets/components/cs_client,
+        // otherwise installCore() fails its integrity check. Verified with `sha256sum` on the
+        // committed files; keep in sync with SHA256SUMS.txt and manifest.json.
+        out.add(bundled("1.21.11","1.0.0+1.21.11","0.18.2","cs-client-V2+1.21.11.jar","e06fe8770b1cffa56c9b9aef5bd5218839d76d8a10d356f94dffb04bdb1cf28c"));
+        out.add(bundled("26.1","1.0.0+26.1","0.19.3","cs-client-V2+26.1.jar","eb9ea5340fee7be56b428c1bd741844e9c54a05d5e5732e98686f751c08a07ed"));
+        out.add(bundled("26.2","1.0.0+26.2","0.19.3","cs-client-V2+26.2.jar","b2d557714745b11b1224bab3a3b6632e63e11f11852cca2770e399059503b45f"));
         return out;
     }
-    private static VersionEntry bundled(String mc,String build,String loader,String file,String sha){VersionEntry e=new VersionEntry();e.minecraft=mc;e.versionId="cs-client-"+build;e.build=build;e.name="CS Client V1";e.fileName=file;e.assetPath="components/cs_client/"+file;e.sha256=sha;e.minimumLoader=loader;return e;}
+    private static VersionEntry bundled(String mc,String build,String loader,String file,String sha){VersionEntry e=new VersionEntry();e.minecraft=mc;e.versionId="cs-client-"+build;e.build=build;e.name="CLEAVE Client";e.fileName=file;e.assetPath="components/cs_client/"+file;e.sha256=sha;e.minimumLoader=loader;return e;}
 
     public static List<ProjectEntry> search(String query,String mc,boolean packs) throws Exception {
         String facets="[[\"project_type:"+(packs?"modpack":"mod")+"\"],[\"versions:"+mc+"\"],[\"categories:fabric\"]]";

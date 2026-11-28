@@ -16,6 +16,43 @@ All notable changes to CLEAVE Launcher are documented here.
 ### Known
 - None for branding — the official CL monogram is now included (see below).
 
+## [1.0.2] — Download security hardening
+
+Fixes for the "harmful app" / Play Protect warning. Every change targets a real
+cause; nothing disables Android security. Details in `SECURITY.md`.
+
+### Fixed
+- **Public release signing key replaced.** `release.keystore` (password
+  `cslauncher2026`) and the world-known `debug.keystore` are deleted from the
+  repository. Release builds now use a new dedicated **RSA-4096 / SHA-256**
+  key with APK Signature Scheme **v1 + v2 + v3**. CI can take the key from
+  repository secrets so it never lives in git.
+- **Removed `REQUEST_INSTALL_PACKAGES`** — it was declared but never used by any
+  code path, and it is one of the strongest "this app installs other apps"
+  signals.
+- **`android:allowBackup` → false** so account tokens can no longer be pulled
+  off the device via `adb backup`.
+- **Cleartext HTTP disabled app-wide** via `network_security_config.xml`
+  (HTTPS-only, loopback exceptions only).
+- **Re-enabled heap pointer tagging** — `allowNativeHeapPointerTagging="false"`
+  was switching off a real exploit mitigation.
+- **Bundled client integrity fixed.** The catalog pointed at `cs-client-V1+*.jar`
+  while the shipped assets are `V2`, so every bundled install failed its SHA-256
+  check. Catalog, `SHA256SUMS.txt` and `manifest.json` now match the real files.
+- **Debug APK no longer signed with the AOSP debug key.**
+
+### Changed
+- Release artifacts are named `CLEAVE-Launcher-<version>-release.apk` and ship
+  with a `SHA256SUMS.txt`.
+- CI now **fails** if the release APK is unsigned, is `debuggable`, or declares a
+  high-risk permission, and publishes the certificate + checksums.
+- Remaining `CS LAUNCHER PLUS` text replaced with `CLEAVE Launcher` (89 strings).
+- Version 1.0.2 (`versionCode 1000200`).
+
+### Note
+- The signing key changed, so Android cannot *update* an installed v1.0.1 —
+  uninstall it once, then install v1.0.2.
+
 ## [1.0.1] — Official CL logo
 
 - Added the official black-and-white **CL monogram** (used unaltered, on its black background) as:
