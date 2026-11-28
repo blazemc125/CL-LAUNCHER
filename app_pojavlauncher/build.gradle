@@ -8,7 +8,7 @@ static def getDate() { return new Date().format('yyyyMMdd') }
 def getVersionName = {
     // CLEAVE Launcher version. Bump semVer for each release; a git tag
     // (e.g. v1.0.1) takes precedence when present.
-    String semVer = "1.0.0"
+    String semVer = "1.0.1"
     
     // Try to get a git tag for the full version
     ByteArrayOutputStream TAG = new ByteArrayOutputStream()

@@ -21,7 +21,8 @@
         <item name="colorTextPrimary">@color/text_primary_white</item>
         <item name="colorTextSecondary">@color/text_secondary_light</item>
         <item name="bgMainDrawable">@drawable/bg_premium_cosmic_gradient</item>
-        <item name="android:windowBackground">@drawable/bg_premium_cosmic_gradient</item>
+        <!-- CLEAVE splash: black stage + official CL monogram (see bg_cleave_splash). -->
+        <item name="android:windowBackground">@drawable/bg_cleave_splash</item>
         <!-- Explicit Material 3 palette: blocks its built-in #D0BCFF lavender fallback. -->
         <item name="colorPrimary">#FFFFFF</item>
         <item name="colorOnPrimary">#0D0D0D</item>

@@ -111,7 +111,7 @@ GitHub Actions (`.github/workflows/android.yml`) builds both APKs on every push 
 
 ## Known issues & honest limitations
 
-- **Official CL logo:** the black-and-white CL monogram is the official CLEAVE identity. Until the original logo file is added to the repository, the app uses the previous placeholder artwork for the icon/splash. Drop the original logo at `app_pojavlauncher/src/main/res/drawable-nodpi/cl_logo.png` (and the `mipmap-*` icon sizes) to switch — see the About page and release notes.
+- **Official CL logo:** the official black-and-white CL monogram is included in the repository (`app_pojavlauncher/src/main/res/drawable-nodpi/cl_logo.png`) and is used for the app icon (all densities), the splash screen, the home brand mark and the About page — unaltered, on its black background.
 - **Xbox profile details** (gamertag/avatar) are shown where the Microsoft identity provides them; not every account exposes them.
 - **OptiFine** support depends on the version being compatible with the selected Minecraft version.
 - **Shaders** on very low-end devices may still be heavy — the launcher warns before enabling them and never forces them.

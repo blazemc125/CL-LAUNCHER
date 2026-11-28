@@ -14,4 +14,11 @@ All notable changes to CLEAVE Launcher are documented here.
 - Under the hood: the full launcher core is unchanged — accounts (offline / Microsoft / Ely.by), versions, Fabric/Forge/NeoForge/Quilt/OptiFine, mods, modpacks, Skin Studio, performance center, RAM manager, Java runtimes, controls editor, resource packs, shaders, worlds, servers, downloads, files and tools all carry over.
 
 ### Known
-- The official black-and-white CL monogram logo still needs to be added to the repository (see README → Known issues). Until then the previous placeholder artwork is used for the icon/splash.
+- None for branding — the official CL monogram is now included (see below).
+
+## [1.0.1] — Official CL logo
+
+- Added the official black-and-white **CL monogram** (used unaltered, on its black background) as:
+  - the launcher icon in every density (`mipmap-mdpi` … `mipmap-xxxhdpi`, including round + adaptive foreground),
+  - the splash screen (black stage, centered monogram),
+  - the home dashboard brand mark and the About page logo (via `cs_logo` / `cl_logo`).

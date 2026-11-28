@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CLEAVE Launcher splash: pure black stage with the official CL monogram
+     centered. The logo image already carries its own black background, so
+     it blends seamlessly. Shown as the window background at launch. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#000000" />
+        </shape>
+    </item>
+    <item>
+        <bitmap
+            android:src="@drawable/cl_logo"
+            android:gravity="center" />
+    </item>
+</layer-list>
