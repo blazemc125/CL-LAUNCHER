@@ -27,3 +27,10 @@ fs-manager-udroid/
 
 # Agent local skills
 .agents/
+
+# ── Signing ────────────────────────────────────────────────────────────────
+# Never commit a private key. The community keystore in signing/ is the only
+# exception (see SECURITY.md); anything else stays local.
+*.keystore
+*.jks
+*.p12.bak
