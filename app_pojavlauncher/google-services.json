@@ -1,0 +1,50 @@
+{
+  "_comment": "PLACEHOLDER for open-source builds. Firebase features (push notifications / remote sync) need a real google-services.json from your own Firebase project. Replace this file with yours to enable them. The app builds and runs without it; Firebase simply stays inactive.",
+  "project_info": {
+    "project_number": "000000000000",
+    "project_id": "cleave-launcher-placeholder",
+    "storage_bucket": "cleave-launcher-placeholder.appspot.com",
+    "database_url": "https://cleave-launcher-placeholder-default-rtdb.firebaseio.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+        "android_client_info": {
+          "package_name": "com.cleave.launcher"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "PLACEHOLDER_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:1111111111111111111111",
+        "android_client_info": {
+          "package_name": "com.cleave.launcher.debug"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "PLACEHOLDER_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

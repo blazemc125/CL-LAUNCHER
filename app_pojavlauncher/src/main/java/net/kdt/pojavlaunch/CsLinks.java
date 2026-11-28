@@ -9,21 +9,28 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 
 /**
- * Phase 8 — the launcher's community links in ONE place.
+ * CLEAVE Launcher — the launcher's community links in ONE place.
  *
- * <p>The About page, the CS Client promo and now the home brand cluster all
+ * <p>The About page, the home brand cluster and the launcher footer all
  * point at the same channels; keeping the URLs here means one edit updates
  * every button. {@link #open} tries the native app first (the YouTube /
- * Discord app claims these URLs) and falls back to the browser.
+ * Discord / Instagram app claims these URLs) and falls back to the browser.
+ *
+ * <p>Creator: JIGNESHGAMING. Tagline: "Minecraft Java, Anywhere."
  */
 public final class CsLinks {
 
-    /** Same invite as {@code AboutFragment}. */
-    public static final String DISCORD = "https://discord.gg/bpgYQMA59D";
-    /** Same channel as {@code CsClientPromoDialog}. */
-    public static final String YOUTUBE = "https://youtube.com/@craft-studio-official";
-    public static final String WEBSITE = "https://cs-launchel.vercel.app/";
-    public static final String GITHUB = "https://github.com/craftstudioteam";
+    /** Official CLEAVE Discord server. */
+    public static final String DISCORD = "https://discord.gg/nyn75Un9MR";
+    /** Official YouTube channel — JIGNESHGAMING. */
+    public static final String YOUTUBE = "https://www.youtube.com/@JIGNESH_GAMING-k7j";
+    /** Official Instagram profile — JIGNESHGAMING. */
+    public static final String INSTAGRAM = "https://www.instagram.com/_jignesh_734";
+    /** CLEAVE Launcher source repository (update checks read releases from here). */
+    public static final String GITHUB = "https://github.com/blazemc125/CL-LAUNCHER";
+    /** GitHub Releases API endpoint used by the About page "Check for Updates" button. */
+    public static final String GITHUB_LATEST_RELEASE_API =
+            "https://api.github.com/repos/blazemc125/CL-LAUNCHER/releases/latest";
 
     private CsLinks() {}
 

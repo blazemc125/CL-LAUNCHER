@@ -14,23 +14,34 @@ import androidx.fragment.app.Fragment;
 
 import android.widget.Toast;
 import net.kdt.pojavlaunch.BuildConfig;
+import net.kdt.pojavlaunch.CsLinks;
 import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.UiMotion;
 import net.kdt.pojavlaunch.utils.animation.MotionSpeed;
 
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
 /**
- * About page — premium animated page with the launcher story, credits to
- * PojavLauncher and Amethyst, community links and the GPL v3 legal notice.
+ * About page — CLEAVE Launcher identity, creator credit (JIGNESHGAMING),
+ * community links (YouTube / Instagram / Discord / GitHub), a real
+ * "Check for Updates" lookup against the GitHub Releases API, the launcher
+ * story, credits to PojavLauncher and Amethyst, and the GPL v3 legal notice.
  */
 public class AboutFragment extends Fragment {
 
     public static final String TAG = "AboutFragment";
 
-    // One source of truth (Phase 8): the home brand cluster uses the same links.
-    private static final String URL_DISCORD = net.kdt.pojavlaunch.CsLinks.DISCORD;
-    private static final String URL_WEBSITE = net.kdt.pojavlaunch.CsLinks.WEBSITE;
-    private static final String URL_GITHUB = net.kdt.pojavlaunch.CsLinks.GITHUB;
+    // One source of truth: every link comes from CsLinks.
+    private static final String URL_YOUTUBE = CsLinks.YOUTUBE;
+    private static final String URL_INSTAGRAM = CsLinks.INSTAGRAM;
+    private static final String URL_DISCORD = CsLinks.DISCORD;
+    private static final String URL_GITHUB = CsLinks.GITHUB;
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
 
@@ -40,10 +51,10 @@ public class AboutFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        // Version chip
+        // Version chip — the real installed version, never a hardcoded string.
         TextView versionChip = view.findViewById(R.id.about_version_chip);
         if (versionChip != null) {
-            versionChip.setText("v1.0.0");
+            versionChip.setText(BuildConfig.VERSION_NAME);
             // Temporary debug/testing feature: tap version chip 20 times to unlock & view FCM token
             versionChip.setOnClickListener(new View.OnClickListener() {
                 private int clicks = 0;
@@ -71,9 +82,17 @@ public class AboutFragment extends Fragment {
                 });
 
         // Links
+        wireLink(view, R.id.about_link_youtube, URL_YOUTUBE);
+        wireLink(view, R.id.about_link_instagram, URL_INSTAGRAM);
         wireLink(view, R.id.about_link_discord, URL_DISCORD);
-        wireLink(view, R.id.about_link_website, URL_WEBSITE);
         wireLink(view, R.id.about_link_github, URL_GITHUB);
+
+        // Check for Updates — real lookup against the GitHub Releases API.
+        View updateRow = view.findViewById(R.id.about_link_update);
+        if (updateRow != null) {
+            UiMotion.pressFeedback(updateRow);
+            updateRow.setOnClickListener(v -> checkForUpdates());
+        }
 
         // ── Entrance choreography (best & fast; no-op when animations Off) ──
         if (MotionSpeed.isEnabled()) {
@@ -99,23 +118,96 @@ public class AboutFragment extends Fragment {
                 cascade(view.findViewById(R.id.about_pojav_card), 170);
                 cascade(view.findViewById(R.id.about_amethyst_card), 240);
                 cascade(view.findViewById(R.id.about_links_heading), 310);
-                cascade(view.findViewById(R.id.about_link_discord), 370);
-                cascade(view.findViewById(R.id.about_link_website), 420);
+                cascade(view.findViewById(R.id.about_link_youtube), 350);
+                cascade(view.findViewById(R.id.about_link_instagram), 390);
+                cascade(view.findViewById(R.id.about_link_discord), 430);
                 cascade(view.findViewById(R.id.about_link_github), 470);
-                cascade(view.findViewById(R.id.about_legal_heading), 530);
-                cascade(view.findViewById(R.id.about_legal_card), 590);
+                cascade(view.findViewById(R.id.about_link_update), 510);
+                cascade(view.findViewById(R.id.about_legal_heading), 560);
+                cascade(view.findViewById(R.id.about_legal_card), 620);
 
                 // Legal notice — TYPEWRITER reveal (user req: text appears as
                 // if being written), starts right after the legal card lands.
                 mHandler.postDelayed(() -> typewriter(
                         view.findViewById(R.id.about_legal_text),
-                        getString(R.string.cs_about_legal_text)), 950);
+                        getString(R.string.cs_about_legal_text)), 1000);
             });
         } else {
             // Animations off → show the legal text instantly.
             TextView legal = view.findViewById(R.id.about_legal_text);
             if (legal != null) legal.setText(getString(R.string.cs_about_legal_text));
         }
+    }
+
+    /**
+     * Real update check: fetches the latest GitHub release tag for
+     * blazemc125/CL-LAUNCHER and compares it with the installed version.
+     * Runs on a background thread; all feedback is a real toast/dialog.
+     */
+    private void checkForUpdates() {
+        Toast.makeText(requireContext(), "Checking for updates…", Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            String latestTag = null;
+            String releaseUrl = null;
+            HttpURLConnection conn = null;
+            try {
+                conn = (HttpURLConnection) new URL(CsLinks.GITHUB_LATEST_RELEASE_API).openConnection();
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(10000);
+                conn.setRequestProperty("Accept", "application/vnd.github+json");
+                conn.setRequestProperty("User-Agent", "CLEAVE-Launcher");
+                if (conn.getResponseCode() == HttpURLConnection.HTTP_OK) {
+                    BufferedReader reader = new BufferedReader(
+                            new InputStreamReader(conn.getInputStream(), "UTF-8"));
+                    StringBuilder sb = new StringBuilder();
+                    String line;
+                    while ((line = reader.readLine()) != null) sb.append(line);
+                    reader.close();
+                    JSONObject json = new JSONObject(sb.toString());
+                    latestTag = json.optString("tag_name", null);
+                    releaseUrl = json.optString("html_url", null);
+                }
+            } catch (Exception ignored) {
+                // latestTag stays null → "could not check" feedback below.
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+            final String tag = latestTag;
+            final String url = releaseUrl;
+            mHandler.post(() -> {
+                if (!isAdded()) return;
+                if (tag == null || tag.isEmpty()) {
+                    Toast.makeText(requireContext(),
+                            "Could not check for updates — check your connection",
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+                String installed = BuildConfig.VERSION_NAME;
+                if (normalizeVersion(tag).equals(normalizeVersion(installed))) {
+                    Toast.makeText(requireContext(),
+                            "CLEAVE Launcher is up to date (" + installed + ")",
+                            Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(requireContext(),
+                            "Update available: " + tag + " (installed " + installed + ")",
+                            Toast.LENGTH_LONG).show();
+                    if (url != null && !url.isEmpty()) {
+                        try {
+                            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                        } catch (Throwable t) {
+                            Tools.showError(requireContext(), t);
+                        }
+                    }
+                }
+            });
+        }).start();
+    }
+
+    /** Strips a leading "v" so "v1.0.0" and "1.0.0" compare equal. */
+    private static String normalizeVersion(@NonNull String v) {
+        String s = v.trim();
+        if (s.startsWith("v") || s.startsWith("V")) s = s.substring(1);
+        return s;
     }
 
     @Override

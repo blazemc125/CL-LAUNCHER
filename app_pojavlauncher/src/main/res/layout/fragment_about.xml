@@ -110,6 +110,25 @@
                 android:textColor="#8A909C"
                 android:textSize="9sp" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.08"
+                android:text="@string/cs_about_creator"
+                android:textColor="#40C4FF"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:fontFamily="monospace"
+                android:text="@string/cs_about_compat"
+                android:textColor="#6B7180"
+                android:textSize="8.5sp" />
+
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
@@ -140,13 +159,25 @@
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/about_link_website"
+                android:id="@+id/about_link_youtube"
                 style="@style/AbLink">
 
-                <ImageView style="@style/AbLinkIcon" android:src="@drawable/ic_website_orbit" />
+                <ImageView style="@style/AbLinkIcon" android:src="@drawable/ic_brand_youtube" />
                 <LinearLayout style="@style/AbLinkTextCol">
-                    <TextView style="@style/AbLinkTitle" android:text="@string/cs_about_website_title" />
-                    <TextView style="@style/AbLinkSub" android:text="@string/cs_about_website_sub" />
+                    <TextView style="@style/AbLinkTitle" android:text="@string/cs_about_youtube_title" />
+                    <TextView style="@style/AbLinkSub" android:text="@string/cs_about_youtube_sub" />
+                </LinearLayout>
+                <TextView style="@style/AbLinkArrow" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/about_link_instagram"
+                style="@style/AbLink">
+
+                <ImageView style="@style/AbLinkIcon" android:src="@drawable/ic_brand_instagram" />
+                <LinearLayout style="@style/AbLinkTextCol">
+                    <TextView style="@style/AbLinkTitle" android:text="@string/cs_about_instagram_title" />
+                    <TextView style="@style/AbLinkSub" android:text="@string/cs_about_instagram_sub" />
                 </LinearLayout>
                 <TextView style="@style/AbLinkArrow" />
             </LinearLayout>
@@ -159,6 +190,18 @@
                 <LinearLayout style="@style/AbLinkTextCol">
                     <TextView style="@style/AbLinkTitle" android:text="@string/cs_about_github_title" />
                     <TextView style="@style/AbLinkSub" android:text="@string/cs_about_github_sub" />
+                </LinearLayout>
+                <TextView style="@style/AbLinkArrow" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/about_link_update"
+                style="@style/AbLink">
+
+                <ImageView style="@style/AbLinkIcon" android:src="@drawable/ic_cs_refresh" />
+                <LinearLayout style="@style/AbLinkTextCol">
+                    <TextView style="@style/AbLinkTitle" android:text="@string/cs_about_update_title" />
+                    <TextView style="@style/AbLinkSub" android:text="@string/cs_about_update_sub" />
                 </LinearLayout>
                 <TextView style="@style/AbLinkArrow" />
             </LinearLayout>
@@ -197,7 +240,7 @@
                     <TextView style="@style/AbIndex" android:text="01" />
                     <TextView android:id="@+id/about_credits_heading" style="@style/AbSectionTitle" android:text="Team" />
                     <View style="@style/AbRule" />
-                    <TextView style="@style/AbSectionMeta" android:text="CRAFT STUDIO" />
+                    <TextView style="@style/AbSectionMeta" android:text="JIGNESHGAMING" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -211,8 +254,8 @@
                             <net.kdt.pojavlaunch.ui.AvatarView style="@style/AbAvatar" android:src="@drawable/cs_team_rohit" />
                         </FrameLayout>
                         <LinearLayout style="@style/AbTeamTextCol">
-                            <TextView style="@style/AbTeamName" android:text="ROHIT_45" />
-                            <TextView style="@style/AbTeamRole" android:text="LEAD DEVELOPER" />
+                            <TextView style="@style/AbTeamName" android:text="JIGNESHGAMING" />
+                            <TextView style="@style/AbTeamRole" android:text="CREATOR" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -221,8 +264,8 @@
                             <net.kdt.pojavlaunch.ui.AvatarView style="@style/AbAvatar" android:src="@drawable/cs_team_notdanger" />
                         </FrameLayout>
                         <LinearLayout style="@style/AbTeamTextCol">
-                            <TextView style="@style/AbTeamName" android:text="NOT DANGER" />
-                            <TextView style="@style/AbTeamRole" android:text="FOUNDER" />
+                            <TextView style="@style/AbTeamName" android:text="CLEAVE" />
+                            <TextView style="@style/AbTeamRole" android:text="DISCORD COMMUNITY" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
@@ -239,8 +282,8 @@
                             <net.kdt.pojavlaunch.ui.AvatarView style="@style/AbAvatar" android:src="@drawable/cs_team_mineradi" />
                         </FrameLayout>
                         <LinearLayout style="@style/AbTeamTextCol">
-                            <TextView style="@style/AbTeamName" android:text="MINER_ADI" />
-                            <TextView style="@style/AbTeamRole" android:text="FOUNDER" />
+                            <TextView style="@style/AbTeamName" android:text="YOUTUBE" />
+                            <TextView style="@style/AbTeamRole" android:text="JIGNESHGAMING" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -249,8 +292,8 @@
                             <net.kdt.pojavlaunch.ui.AvatarView style="@style/AbAvatar" android:src="@drawable/cs_team_ender" />
                         </FrameLayout>
                         <LinearLayout style="@style/AbTeamTextCol">
-                            <TextView style="@style/AbTeamName" android:text="ENDER" />
-                            <TextView style="@style/AbTeamRole" android:text="FOUNDER" />
+                            <TextView style="@style/AbTeamName" android:text="INSTAGRAM" />
+                            <TextView style="@style/AbTeamRole" android:text="@_JIGNESH_734" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
