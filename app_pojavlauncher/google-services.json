@@ -3,7 +3,8 @@
   "project_info": {
     "project_number": "000000000000",
     "project_id": "cleave-launcher-placeholder",
-    "storage_bucket": "cleave-launcher-placeholder.appspot.com"
+    "storage_bucket": "cleave-launcher-placeholder.appspot.com",
+    "database_url": "https://cleave-launcher-placeholder-default-rtdb.firebaseio.com"
   },
   "client": [
     {
