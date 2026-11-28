@@ -860,18 +860,35 @@ public class LauncherPreferenceFragment extends Fragment {
                             "full")
                             .setDropdownOptions(new String[]{"Full Animations", "Off (No Animations)"},
                                     new String[]{"full", "off"}));
-                    // ── Language (English only for now — Android default) ──
+                    // ── Language ──
+                    // Only locales that actually ship translated strings are listed;
+                    // "system" keeps the device language. Applied by LocaleUtils on the
+                    // next launcher start.
                     custItems.add(new SettingItem("launcher_language", SettingItem.TYPE_DROPDOWN,
                             "Language",
-                            "English only for now — the launcher keeps the system default",
-                            "en")
-                            .setDropdownOptions(new String[]{"English"}, new String[]{"en"}));
+                            "English, हिन्दी (Hindi) or any bundled translation. Applies after restarting the launcher.",
+                            "system")
+                            .setDropdownOptions(
+                                    new String[]{"System default", "English", "हिन्दी (Hindi)",
+                                            "Čeština", "Deutsch", "Polski", "Türkçe", "Українська", "简体中文"},
+                                    new String[]{"system", "en", "hi", "cs", "de", "pl", "tr", "uk", "zh-CN"}));
+                    custItems.add(new SettingItem("cleave_minimal_mode", SettingItem.TYPE_SWITCH,
+                            "Minimal Mode",
+                            "For very low-end devices: turns launcher animations off and skips the heavy cosmetic effects. Game features stay fully available.",
+                            false));
                     categories.add(new SettingCategory("Look & feel", custItems));
                     break;
 
                 case "Launcher Settings":
                     List<SettingItem> launcherItems = new ArrayList<>();
                     launcherItems.add(new SettingItem("perf_presets_launcher", SettingItem.TYPE_PRESET_PANEL, "Performance Presets", "", null));
+                    launcherItems.add(new SettingItem("cleave_tools", SettingItem.TYPE_ACTION,
+                            "CLEAVE Tools",
+                            "Playtime stats, quick repair, instance clone, backups, keybind profiles, Discord link, changelog",
+                            null).setAction(() -> Tools.swapFragment(
+                                    requireActivity(),
+                                    net.kdt.pojavlaunch.cleave.CleaveToolsFragment.class,
+                                    "CLEAVE_TOOLS", null)));
                     launcherItems.add(new SettingItem("check_for_update_btn", SettingItem.TYPE_ACTION,
                             "Check for Update",
                             "Check online for the latest CLEAVE Launcher release",

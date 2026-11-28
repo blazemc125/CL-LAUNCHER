@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "app": "CLEAVE Launcher",
+  "releaseUrl": "https://github.com/blazemc125/CL-LAUNCHER/releases",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "date": "2026-11-28",
+      "items": [
+        "CLEAVE Tools hub: playtime, repair, clone, backup and keybind profiles in one place",
+        "Playtime tracker with per-instance and per-version statistics",
+        "Quick Repair checks versions and libraries without touching worlds or screenshots",
+        "Instance Clone duplicates a modpack with its own profile entry",
+        "Automatic and manual backups of worlds, configs, profiles and resource packs",
+        "Keybind profile manager: save, switch, rename, duplicate and export layouts",
+        "Offline changelog viewer for every release",
+        "Hindi translation and a working language selector",
+        "Minimal Mode for low-end devices"
+      ]
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-11-28",
+      "items": [
+        "New private RSA-4096 release key with APK Signature Scheme v1+v2+v3",
+        "Removed the unused REQUEST_INSTALL_PACKAGES permission",
+        "Backups disabled so account tokens cannot be extracted",
+        "Cleartext HTTP disabled app-wide",
+        "Re-enabled Android heap pointer tagging",
+        "Fixed the bundled client checksum mismatch"
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-11-28",
+      "items": [
+        "Official CL monogram used for the app icon, splash, home and About page"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-27",
+      "items": [
+        "First CLEAVE Launcher release",
+        "Full rebrand with the black / graphite / electric-blue theme",
+        "About page with creator credit and working update check",
+        "GitHub Actions builds for Debug and Release APKs"
+      ]
+    }
+  ]
+}
