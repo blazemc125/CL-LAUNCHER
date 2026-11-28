@@ -125,6 +125,23 @@ jobs:
           fi
           echo "Release APK is not debuggable. ✅"
 
+          # Publish the signing certificate so users can verify their download.
+          {
+            echo "CLEAVE Launcher — signing certificate"
+            echo "====================================="
+            apksigner verify --print-certs CLEAVE-Launcher-*-release.apk
+            echo
+            echo "Verify your download with:"
+            echo "  apksigner verify --print-certs CLEAVE-Launcher-<version>-release.apk"
+          } > SIGNING.txt
+          cat SIGNING.txt
+          {
+            echo "### Signing certificate"
+            echo '```'
+            cat SIGNING.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -139,6 +156,7 @@ jobs:
           path: |
             dist/*release.apk
             dist/SHA256SUMS.txt
+            dist/SIGNING.txt
           if-no-files-found: error
 
       - name: Publish GitHub Release (tags only)
@@ -148,6 +166,7 @@ jobs:
           files: |
             dist/*release.apk
             dist/SHA256SUMS.txt
+            dist/SIGNING.txt
           body: |
             ## CLEAVE Launcher ${{ github.ref_name }}
 
@@ -162,7 +181,8 @@ jobs:
             sha256sum -c SHA256SUMS.txt
             ```
             The APK is signed with the CLEAVE release key (APK Signature Scheme v1+v2+v3).
-            See `SECURITY.md` in the repository for the certificate fingerprint.
+            The certificate is in `SIGNING.txt` — compare it with
+            `apksigner verify --print-certs` on your own copy. See `SECURITY.md`.
 
             ### Security
             - No `REQUEST_INSTALL_PACKAGES`, no microphone, no overlay, no accessibility access
