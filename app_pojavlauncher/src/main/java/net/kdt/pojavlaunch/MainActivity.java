@@ -465,6 +465,9 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        try {
+            net.kdt.pojavlaunch.cleave.PlaytimeTracker.endSession(this);
+        } catch (Throwable ignored) {}
         net.kdt.pojavlaunch.performance.GameSessionState.clear();
         Tools.MAIN_HANDLER.removeCallbacks(mFirstFrameWatcher);
         net.kdt.pojavlaunch.performance.PerformanceEngine.onSessionEnd(this);
@@ -499,6 +502,13 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         if(minecraftGLView != null)  // Useful when backing out of the app
             Tools.MAIN_HANDLER.postDelayed(() -> minecraftGLView.refreshSize(), 500);
         startFpsTicker(); // CS Perf: live FPS overlay (pref-gated, cosmetic only)
+        // CLEAVE playtime tracker: starts once per game session; re-entering the
+        // activity from the recents list reuses the open session, so backgrounding
+        // the game does not split the recorded time.
+        try {
+            net.kdt.pojavlaunch.cleave.PlaytimeTracker.startSession(this, null,
+                    net.kdt.pojavlaunch.cleave.PlaytimeTracker.resolveActiveVersion());
+        } catch (Throwable ignored) {}
     }
 
     // ── CS Perf: FPS overlay chip — purely cosmetic, launch chain untouched ──

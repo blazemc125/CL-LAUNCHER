@@ -16,6 +16,43 @@ All notable changes to CLEAVE Launcher are documented here.
 ### Known
 - None for branding — the official CL monogram is now included (see below).
 
+## [1.1.0] — Advanced tools & accounts
+
+### Added
+- **CLEAVE Tools** screen (Settings → Launcher Settings → CLEAVE Tools) grouping the
+  new utilities in one place.
+- **Playtime tracker** — total time, per-instance and per-version totals, last
+  played and the five most recent sessions. Recorded automatically from the game
+  activity; never uploaded.
+- **Quick Repair** — scans installed versions and libraries for missing or damaged
+  files, lists exactly what it found, and can delete only the provably broken
+  files so the downloader re-fetches them. Worlds, screenshots and configs are
+  never touched.
+- **Instance Clone** — duplicates an instance (mods, configs, resource packs) into
+  its own `custom_instances/<name>` folder with its own profile entry.
+- **Backups** — create/restore/delete ZIP backups of worlds, configs, profiles,
+  instances and resource packs. Account tokens are never included; restores are
+  ZipSlip-validated and never delete anything outside the archive.
+- **Keybind profiles** — save, switch, rename, duplicate, export and delete control
+  layouts, with an automatic safety copy before every switch.
+- **Offline changelog** — release history bundled as `assets/changelog.json`.
+- **Discord account linking** — real OAuth2 authorization-code + PKCE flow with the
+  `identify` scope. Requires a Discord application client ID
+  (`discord_client_id`); when unset the UI says so honestly instead of faking a
+  login. Never used for Minecraft authentication.
+- **Hindi translation** (`values-hi`) and a working language selector covering every
+  bundled locale.
+- **Minimal Mode** — forces all launcher animations off for very low-end devices.
+
+### Changed
+- Version 1.1.0 (`versionCode 1010000`).
+
+### Known limitations
+- Hindi coverage is a focused first pass (home/About/common strings); untranslated
+  strings fall back to English. The new CLEAVE Tools screens still use inline
+  English text and are queued for resource extraction.
+- Discord linking is inert until a client ID is configured.
+
 ## [1.0.2] — Download security hardening
 
 Fixes for the "harmful app" / Play Protect warning. Every change targets a real

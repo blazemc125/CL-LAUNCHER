@@ -31,6 +31,8 @@ public final class CsLinks {
     /** GitHub Releases API endpoint used by the About page "Check for Updates" button. */
     public static final String GITHUB_LATEST_RELEASE_API =
             "https://api.github.com/repos/blazemc125/CL-LAUNCHER/releases/latest";
+    /** Human-facing releases page (changelog "release page" button). */
+    public static final String GITHUB_RELEASES = GITHUB + "/releases";
 
     private CsLinks() {}
 

@@ -27,6 +27,10 @@ public final class MotionSpeed {
      */
     public static boolean isEnabled() {
         try {
+            // CLEAVE Minimal Mode is a second master switch: on very low-end devices
+            // it forces every UiMotion call to be instant without the user having to
+            // also flip the animations dropdown.
+            if (LauncherPreferences.DEFAULT_PREF.getBoolean("cleave_minimal_mode", false)) return false;
             return !"off".equals(LauncherPreferences.DEFAULT_PREF.getString(PREF_ANIMATIONS, "full"));
         } catch (Throwable t) {
             return true;

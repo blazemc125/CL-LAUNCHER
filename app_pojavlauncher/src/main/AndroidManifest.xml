@@ -84,6 +84,25 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Discord OAuth2 redirect target. Discord sends the browser back to
+             cleave://discord?code=…&state=… ; this activity finishes the token
+             exchange and closes itself. It is deliberately invisible. -->
+        <activity
+            android:name=".cleave.DiscordAuthActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@style/ShortcutTrampolineTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="discord"
+                    android:scheme="cleave" />
+            </intent-filter>
+        </activity>
+
         <!-- Invisible trampoline opened by home screen shortcuts. Transparent so
              no blank frame flashes before the launcher appears. -->
         <activity

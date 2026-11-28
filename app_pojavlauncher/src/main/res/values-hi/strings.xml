@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <!-- App name part -->
-    <!-- Action bar part -->
-    <!-- Languages list part -->
-    <!-- Login strings -->
-    <string name="login_online_login_label">लॉगिन</string>
-    <!-- Hint -->
-    <!-- Warnings -->
-    <string name="warning_remove_account">यह खाता हटा दिया जाएगा!</string>
-    <!-- AlertDialog title -->
-    <string name="alerttitle_installmod">lasers-addon-1.0-1.12.2</string>
-    <!-- Error messages -->
-    <string name="error_no_version">कोई संस्करण नहीं!</string>
-    <string name="error_show_more">ज्यादा देखे</string>
-    <string name="error_show_less">कम देखे</string>
-    <!-- Toast messages -->
-    <string name="toast_permission_denied">भंडारण अनुमति को पढ़ने/लिखने की आवश्यकता है!</string>
-    <string name="toast_optifine_success">सफल स्थापित करें</string>
-    <!--
-    <string name="toast_3">Exit</string>
-    -->
-    <!-- MCLauncherActivity: Tabs -->
-    <!-- MCLauncherActivity: Account status -->
-    <!-- MCLauncherActivity: Strings -->
-    <string name="mcl_launch_cleancache">कैशे फ़ाइलों की सफाई</string>
-    <string name="mcl_launch_downloading">%s डाउनलोड हो रहा है</string>
-    <!-- Global strings -->
-    <!-- MainActivity: strings -->
-    <!-- MainActivity: Control buttons -->
-    <!-- MainActivity: Menu advanced controls -->
-    <string name="control_viewout">लॉग आउटपुट</string>
-    <!-- ImportControlActivity Strings -->
-    <!--
-    <string name="control_more3"></string>
-    <string name="control_more4"></string>
+<!--
+    CLEAVE Launcher — हिन्दी (Hindi).
+
+    This is an intentionally focused first pass: the most visible strings of the
+    home screen, About page and common actions are translated here. Anything not
+    listed falls back to English automatically (standard Android resource
+    behaviour), so the UI is never broken by a missing translation.
+
+    The translation system is expandable: add keys to this file (or a new
+    values-<language>/strings.xml) and the language appears in
+    Settings → Look & feel → Language. See CONTRIBUTING notes in the README.
 -->
-    <string name="of_dl_progress">%s डाउनलोड हो रहा है</string>
-    <string name="download">Download</string>
+<resources>
+
+    <!-- Home / common -->
+    <string name="home_profiles_title">प्रोफ़ाइल</string>
+    <string name="preference_back_title">वापस</string>
+
+    <!-- About page -->
+    <string name="cs_about_title">CLEAVE Launcher के बारे में</string>
+    <string name="cs_about_name">CLEAVE LAUNCHER</string>
+    <string name="cs_about_tagline">MINECRAFT JAVA, कहीं भी।</string>
+    <string name="cs_about_creator">JIGNESHGAMING द्वारा निर्मित</string>
+    <string name="cs_about_compat">Minecraft: Java Edition · Android 9+ · लैंडस्केप</string>
+    <string name="cs_about_credits_heading">महान परियोजनाओं पर आधारित</string>
+    <string name="cs_about_update_title">अपडेट जाँचें</string>
+    <string name="cs_about_update_sub">नवीनतम GitHub रिलीज़ से तुलना करें</string>
+    <string name="cs_about_legal_heading">कानूनी सूचना</string>
+    <string name="cs_about_footer">CLEAVE LAUNCHER • JIGNESHGAMING द्वारा निर्मित • MINECRAFT JAVA, कहीं भी।</string>
+
+    <!-- Settings: language / look -->
+    <string name="preference_force_english_title">अंग्रेज़ी में बलपूर्वक दिखाएँ</string>
+    <string name="preference_force_english_description">लॉन्चर को हमेशा अंग्रेज़ी में दिखाएँ, चाहे डिवाइस की भाषा कुछ भी हो।</string>
+
+    <!-- Network / errors -->
+    <string name="preference_download_source_title">डाउनलोड स्रोत</string>
+    <string name="preference_download_source_description">गेम फ़ाइलें कहाँ से डाउनलोड की जाएँ।</string>
+
 </resources>

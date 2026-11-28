@@ -12,7 +12,23 @@ import android.os.LocaleList;
 import androidx.preference.*;
 import java.util.*;
 
+/**
+ * Applies the launcher's chosen language.
+ *
+ * <p>Resolution order:
+ * <ol>
+ *   <li>{@code launcher_language} = an explicit tag ("en", "hi", "de", …)</li>
+ *   <li>{@code launcher_language} = "system" or unset → the device language</li>
+ *   <li>legacy {@code force_english} = true → English</li>
+ * </ol>
+ * Only locales that actually ship translations are offered in Settings, so an
+ * explicit tag can never leave the UI half-translated by accident beyond the
+ * normal "untranslated strings fall back to English" behaviour of Android.
+ */
 public class LocaleUtils extends ContextWrapper {
+
+    /** Preference key shared with the Settings dropdown. */
+    public static final String PREF_LANGUAGE = "launcher_language";
 
     public LocaleUtils(Context base) {
         super(base);
@@ -33,24 +49,52 @@ public class LocaleUtils extends ContextWrapper {
             PREF_FORCE_ENGLISH = DEFAULT_PREF.getBoolean("force_english", false);
         }
 
-        if(PREF_FORCE_ENGLISH){
-            Resources resources = context.getResources();
-            Configuration configuration = resources.getConfiguration();
+        Locale target = resolveLocale();
+        if (target == null) return context; // keep the device default
 
-            configuration.setLocale(Locale.ENGLISH);
-            Locale.setDefault(Locale.ENGLISH);
-            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N){
-                LocaleList localeList = new LocaleList(Locale.ENGLISH);
-                LocaleList.setDefault(localeList);
-                configuration.setLocales(localeList);
-            }
+        Resources resources = context.getResources();
+        Configuration configuration = resources.getConfiguration();
 
-            resources.updateConfiguration(configuration, resources.getDisplayMetrics());
-            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1){
-                context = context.createConfigurationContext(configuration);
-            }
+        configuration.setLocale(target);
+        Locale.setDefault(target);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            LocaleList localeList = new LocaleList(target);
+            LocaleList.setDefault(localeList);
+            configuration.setLocales(localeList);
+        }
+
+        resources.updateConfiguration(configuration, resources.getDisplayMetrics());
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {
+            context = context.createConfigurationContext(configuration);
         }
 
         return context;
+    }
+
+    /**
+     * @return the locale to force, or null when the device default should be used.
+     */
+    private static Locale resolveLocale() {
+        String tag = null;
+        try {
+            tag = DEFAULT_PREF == null ? null : DEFAULT_PREF.getString(PREF_LANGUAGE, "system");
+        } catch (Throwable ignored) {}
+
+        if (tag != null) {
+            tag = tag.trim();
+            if (!tag.isEmpty() && !"system".equalsIgnoreCase(tag)) {
+                try {
+                    Locale parsed = Locale.forLanguageTag(tag);
+                    if (parsed != null && parsed.getLanguage() != null && !parsed.getLanguage().isEmpty()) {
+                        return parsed;
+                    }
+                } catch (Throwable ignored) {}
+            }
+            // Explicit "system" wins over the legacy English flag.
+            if ("system".equalsIgnoreCase(tag)) return null;
+        }
+
+        if (PREF_FORCE_ENGLISH) return Locale.ENGLISH;
+        return null;
     }
 }

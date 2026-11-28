@@ -349,6 +349,14 @@ Third-party components (GL4ES, MobileGlues, ANGLE, Zink/Mesa, LWJGL, OpenJDK, SD
     <string name="cs_about_footer">CLEAVE LAUNCHER • MADE BY JIGNESHGAMING • MINECRAFT JAVA, ANYWHERE.</string>
     <!-- Firebase Realtime Database URL used when no override is set in Settings.
          Replace with your own project's URL (and google-services.json) to enable remote sync. -->
+    <!-- Discord OAuth2 configuration.
+         Fill discord_client_id with the client ID of your own Discord application
+         (Developer Portal → OAuth2 → Redirects must include "cleave://discord").
+         Leaving it empty is intentional and safe: the launcher then reports that
+         Discord linking is not configured instead of pretending to log in. -->
+    <string name="discord_client_id" translatable="false"></string>
+    <string name="discord_redirect_uri" translatable="false">cleave://discord</string>
+
     <string name="cleave_firebase_database_url" translatable="false">https://cleave-launcher-placeholder-default-rtdb.firebaseio.com</string>
     <string name="cs_about_coming_soon">The full About page is coming soon. For now: %1$s</string>
     <string name="cs_launch_gif_title">Launch Screen GIF</string>
