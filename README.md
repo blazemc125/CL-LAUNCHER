@@ -1,191 +1,133 @@
 <div align="center">
 
-<img src="assets/readme/logo.png" alt="CS Launcher Plus" width="140">
+# CLEAVE Launcher
 
-# CS Launcher Plus
+**Minecraft: Java Edition on Android — landscape-first, low-end friendly.**
 
-**Minecraft: Java Edition on Android — fast, modern, and now with two engines.**
-
-<sub>by CRAFT STUDIO</sub>
+<sub>Made by JIGNESHGAMING · Minecraft Java, Anywhere.</sub>
 
 <br>
 
-<a href="https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases/latest"><img src="https://img.shields.io/github/v/release/craftstudioteam/CS-LAUNCHER-PLUS?style=for-the-badge&label=Latest&color=C6C6CE" alt="Latest release"></a>
+<a href="https://github.com/blazemc125/CL-LAUNCHER/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-Latest%20Release-00B0FF?style=for-the-badge&logo=github&logoColor=white" alt="Download APK"></a>
 &nbsp;
-<a href="https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases"><img src="https://img.shields.io/github/downloads/craftstudioteam/CS-LAUNCHER-PLUS/total?style=for-the-badge&color=2ea043" alt="Downloads"></a>
+<a href="https://discord.gg/nyn75Un9MR"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
 &nbsp;
-<img src="https://img.shields.io/badge/Android-5.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 5.0+">
+<a href="https://www.youtube.com/@JIGNESH_GAMING-k7j"><img src="https://img.shields.io/badge/YouTube-JIGNESHGAMING-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
 &nbsp;
-<img src="https://img.shields.io/badge/License-LGPL--3.0%20%2B%20MIT-6e7681?style=for-the-badge" alt="License">
+<a href="https://www.instagram.com/_jignesh_734"><img src="https://img.shields.io/badge/Instagram-@_jignesh_734-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
 
 <br><br>
-
-<a href="https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-Latest%20Release-1f6feb?style=for-the-badge&logo=github&logoColor=white" alt="Download APK"></a>
-&nbsp;
-<a href="https://discord.gg/dmteYqZZyY"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
-&nbsp;
-<a href="https://youtube.com/@craft-studio-official"><img src="https://img.shields.io/badge/YouTube-Craft%20Studio-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
-&nbsp;
-<a href="https://official.craftstudios.site"><img src="https://img.shields.io/badge/Website-craftstudios.site-16161A?style=for-the-badge" alt="Website"></a>
-
-<br><br>
-
-<img src="assets/readme/screenshots/home.png" alt="CS Launcher Plus — home" width="100%">
 
 </div>
 
 ---
 
-## What is CS Launcher Plus?
+## What is CLEAVE Launcher?
 
-CS Launcher Plus lets you play **Minecraft: Java Edition** on your Android phone or tablet — every
-version from the earliest alphas to the newest **26.x** snapshots, with Forge, Fabric, NeoForge, Quilt,
-OptiFine, shaders, resource packs and modpacks from Modrinth and CurseForge.
+CLEAVE Launcher lets you play **Minecraft: Java Edition** on your Android phone — every version from the earliest alphas to the newest releases and snapshots, with Fabric, Forge, NeoForge, Quilt, OptiFine, shaders, resource packs and modpacks.
 
-Version **1.6** is the biggest update so far: a second game engine written in Rust, a built-in friends
-system, one-tap multiplayer hosting and voice chat — all inside the launcher you already know.
+The whole launcher is **forced landscape (horizontal)** — a PC-style interface adapted for mobile, with a left navigation sidebar, main content area and status panel. Portrait mode is never used.
 
-> You need your own Minecraft: Java Edition account to play online. CS Launcher Plus is not affiliated
-> with Mojang Studios or Microsoft and ships none of their code or assets.
+> You need your own Minecraft: Java Edition account to play online. CLEAVE Launcher is not affiliated with Mojang Studios or Microsoft and ships none of their code or assets. Offline accounts are clearly marked as unofficial and are never presented as Microsoft-authenticated accounts.
 
 ---
 
-## What's new in 1.6
+## Features
 
-### CS Rust Edition — a second engine
+### Launcher core
+- **Landscape-only UI** — sidebar navigation (Home, Versions, Mods, Modpacks, Accounts, Skins, Worlds, Servers, Downloads, Files, Tools, Settings), premium dark graphite theme with electric-blue accents, AMOLED / compact / minimal modes, UI scaling, custom backgrounds.
+- **Home dashboard** — player profile with skin preview, selected version/loader, RAM allocation, performance preset, big PLAY button, recently played, news and download status.
+- **Profiles** — multiple launcher profiles with separate versions, mods, settings, controls, RAM and game directories.
 
-<img src="assets/readme/screenshots/cs-rust-edition.png" alt="CS Rust Edition" width="100%">
+### Accounts
+- **Offline accounts** — custom usernames, multiple profiles, guest profile, Steve/Alex presets, custom skins, per-profile settings and game directories, quick offline launch. Always labelled as unofficial.
+- **Microsoft accounts** — official OAuth login, Minecraft Java profile + entitlement verification, multiple accounts, token refresh/reauthentication, secure token storage, skin preview.
+- **Ely.by accounts** — supported as an alternative login method.
 
-**CS Rust Edition** (shown in the app as **CS Engine — Powered by Craft Studio**) is a complete Minecraft
-Java 26.3 client rewritten in Rust and rendered with Vulkan. No Java runtime, no translation layers,
-far less memory — it starts in seconds and runs smoothly on phones that struggle with the Java engine.
+### Versions, loaders & Java
+- **Version manager** — releases, snapshots, historical versions; install / remove / repair / duplicate; favorites and recently played.
+- **Mod loaders** — Vanilla, Fabric, Forge, NeoForge, Quilt, OptiFine (where compatible), each as separate profiles.
+- **Java runtime manager** — Java 8 / 17 / 21+ runtime downloader with automatic per-version selection, manual override, repair and reinstall.
 
-- Pick it when you create a profile: **Java engine** or **CS Rust Edition**, side by side.
-- Same CS controls, cursor, keyboard and settings in both engines.
-- Sandboxed `.hmod` mods, shaders and resource packs, a built-in mod browser.
-- Craft Studio title screen, loading screen and in-game menu with your 3D skin.
-- Android 9+ · 64-bit (arm64). Source: [craftstudioteam/cs-rust-edition-](https://github.com/craftstudioteam/cs-rust-edition-) (MIT).
+### Content
+- **Mod manager** — import, install, enable/disable, conflict detection, Fabric/Forge/NeoForge identification, backups, search and sorting.
+- **Modpack manager** — import/export ZIP and Modrinth/CurseForge formats, separate game directories, installation progress.
+- **Skin Studio** — 3D character preview, Steve/Alex models, import/export PNG skins, library, favorites, history, validation.
+- **Resource packs & shaders** — install, enable/disable, profiles, compatibility checks, low-end warnings.
+- **World manager** — list, rename, duplicate, delete, backup/restore, import/export, playtime tracking.
+- **Server manager** — add/edit/remove servers, favorites, quick join, copy IP, real status checks (servers are never shown as online unless actually checked).
 
-### CS Friends
+### Performance (low-end first)
+- **Performance Center** — Potato / Ultra Low / Low / Balanced / Smooth FPS / Custom profiles controlling render distance, simulation distance, graphics, smooth lighting, clouds, particles, mipmap levels, VSync, FPS limiter, resolution scaling, battery saver and more. Every option is a real game setting — no fake FPS promises.
+- **RAM Manager** — auto/manual allocation with a slider, device memory detection, safe limits (never allocates all device RAM), per-version and per-profile settings.
+- **Device dashboard** — FPS, RAM usage, device RAM, storage info, thermal/battery warnings.
 
-<img src="assets/readme/screenshots/friends.png" alt="CS Friends" width="100%">
+### Controls
+- **Controls Editor** — fully customizable touchscreen controls: move/resize buttons, opacity, size, keymapping, presets, import/export layouts, mouse/scroll sensitivity, gamepad support, hide touch controls when a keyboard is connected.
 
-A friends system that lives in the launcher **and** in the game.
+### Downloads, files & tools
+- **Download Manager** — real download queue with pause/resume/cancel/retry, speed, progress, file sizes and storage warnings.
+- **File Manager** — browse the Minecraft directory (versions, mods, config, saves, screenshots, resource packs, shaders, logs, libraries, assets) using Android's supported file access.
+- **Tools Center** — crash log viewer, log copying, integrity checker, repair, storage analyzer, FPS monitor, playtime tracker, session history, JVM/launch argument editors, config backup/restore.
 
-- Create a free CS username and password (only needed for friends; a local account is enough to play).
-- Friend requests, online status, direct messages and a notification bell next to your account.
-- **Invites that work**: a friend hosts a world, you get a 🟢 *Join World* card, tap, and the launcher
-  installs the right version, starts the game and joins automatically.
-- Skin sharing between friends; chat bubbles above players in CS Rust Edition.
-- The launcher and the engine each have their own friends panel with the same features.
-
-### CS Multiplayer — host from your phone
-
-<img src="assets/readme/screenshots/multiplayer.png" alt="CS Multiplayer" width="100%">
-
-- **Host a world** with one tap. Your singleplayer world becomes a public server through the free
-  **e4mc** relay — no port forwarding, no VPN, no PC.
-- Works in both engines; host sees a guest list and can kick a guest.
-- Join a friend's host straight from an invite, or share the address with anyone.
-- Server icon for your hosted world; Discord Rich Presence shows the server you are on.
-
-### Built-in Voice Chat
-
-- Push-to-talk / open mic voice chat inside the game, no extra app.
-- Password-protected **voice groups** with invites and per-player mute — the same model as
-  Simple Voice Chat servers.
-
-### Everything else in 1.6
-
-| Area | What changed |
-|:--|:--|
-| **Renderers** | New **CSGE** renderer (Craft Studio Graphics Engine, a MobileGlues build with 26.3 shader fixes) next to Holy GL4ES, LTW, MobileGlues, Zink and Virgl. Per-renderer icons and a redesigned renderer picker. |
-| **Cursor** | Your own in-game pointer: any image, click point, size — for both engines. |
-| **Controls** | CS Control System on both engines; keybinds page; cursor behaves like PojavLauncher. |
-| **Accounts** | Local accounts by default; Microsoft, Ely.by and custom Yggdrasil servers (authlib-injector) with one-field "Add auth server". Animated account creation, Steve as default skin, skin editor. |
-| **Profiles** | New create-profile flow (engine choice, every loader version listed, Horizon install inside the same flow), edit profile with "Open folder", per-profile icons, home shortcuts that start the game directly. |
-| **Content** | Mod/modpack/shader/resource-pack browser (Modrinth + CurseForge), OptiFine profiles, Thorium recommended-mod card, native mods pipeline for CS Rust Edition. |
-| **Play** | "Downloading" only when something really downloads, rocket "Launching" animation, auto download + start, crash post-mortem with fixes. |
-| **Play Time & Discord** | Redesigned Play Time page (both engines count). Discord Rich Presence: home, launching, menu, world, LAN or server with the profile's icon; link/unlink optional. |
-| **Settings** | New Settings hub with uniform cards; redesigned sub-pages; Storage (scoped or default) front and centre; Updates → **Update to Pro**. |
-| **Languages** | English, Hinglish, Hindi and ten more. |
-| **Polish** | Premium dark design system, smooth animations everywhere, first-launch terms and tutorial, About page with full credits and licenses. |
+### About & updates
+- **About CLEAVE page** (Settings → About) — logo, version, Minecraft compatibility, creator credit, YouTube / Instagram / Discord / GitHub buttons and a **Check for Updates** button that compares the installed version against the latest GitHub release.
 
 ---
 
-## Screenshots
+## Requirements
 
-| Home | Create profile |
-|:--:|:--:|
-| <img src="assets/readme/screenshots/home.png" width="100%"> | <img src="assets/readme/screenshots/create-profile.png" width="100%"> |
-
-| Friends | Host a world |
-|:--:|:--:|
-| <img src="assets/readme/screenshots/friends.png" width="100%"> | <img src="assets/readme/screenshots/multiplayer.png" width="100%"> |
-
-| CS Rust Edition in game | Settings |
-|:--:|:--:|
-| <img src="assets/readme/screenshots/cs-rust-edition.png" width="100%"> | <img src="assets/readme/screenshots/settings.png" width="100%"> |
+- Android **9+** (the app also runs on older Android versions, but 9+ is the supported target)
+- 64-bit ARM device recommended (arm64-v8a); 32-bit ARM (armeabi-v7a) also supported
+- 2 GB RAM minimum — performance profiles adapt to low-end devices
+- ~1 GB free storage for the launcher + game files (more for modpacks)
+- A Minecraft: Java Edition account for online play (offline mode works without one)
 
 ---
 
 ## Install
 
-1. Download `CS-Launcher-Plus-release.apk` from the
-   [latest release](https://github.com/craftstudioteam/CS-LAUNCHER-PLUS/releases/latest).
-2. Allow installs from your browser / file manager if Android asks.
-3. Open the launcher, accept the terms, add an account (local is fine) and press **PLAY**.
-
-**Requirements**
-
-| | Java engine | CS Rust Edition |
-|:--|:--|:--|
-| Android | 5.0+ | 9.0+ |
-| CPU | arm64, arm32, x86_64 | arm64 |
-| RAM | 2 GB (4 GB for mods / 1.17+) | 2 GB |
-| Storage | ~1 GB + game files | ~300 MB + game files |
+1. Download the latest APK from [Releases](https://github.com/blazemc125/CL-LAUNCHER/releases).
+2. Install it on your phone (allow installs from unknown sources if prompted).
+3. Open **CLEAVE Launcher** — it opens in landscape. On first launch it downloads the Java runtime it needs.
+4. Add an account (offline or Microsoft), pick a version, tap **PLAY**.
 
 ---
 
-## Compatibility
+## Build from source
 
-- **Game versions:** rd-132211 → 26.x snapshots (Java engine); 26.3 (CS Rust Edition).
-- **Mod loaders (Java engine):** Forge, NeoForge, Fabric, Quilt, OptiFine.
-- **CS Rust Edition** runs sandboxed `.hmod` mods only — Fabric/Forge/NeoForge Java mods do **not** run on it.
-- **Servers:** any Java Edition server; hosted worlds via e4mc. Third-party clients may be disallowed by
-  some servers' rules — check before you join.
+Requirements: JDK 17, Android SDK platform 34, build-tools 34.0.0, NDK 27.3.13750724.
 
----
+```bash
+./gradlew :app_pojavlauncher:assembleDebug     # debug APK
+./gradlew :app_pojavlauncher:assembleRelease   # release APK (signed with the bundled keystore)
+```
 
-## Community
+GitHub Actions (`.github/workflows/android.yml`) builds both APKs on every push to `main` and publishes a GitHub Release on `v*` tags.
 
-- **Discord:** <https://discord.gg/dmteYqZZyY> — support, Pro upgrade, announcements
-- **YouTube:** <https://youtube.com/@craft-studio-official> — tutorials and showcases
-- **Website:** <https://official.craftstudios.site>
-- **Issues:** use the GitHub issue tracker of this repository; share logs with the in-app **Share log** button.
+> **Firebase:** `app_pojavlauncher/google-services.json` is a placeholder so open-source builds work. Push notifications / remote sync need a real file from your own Firebase project — replace it to enable those features.
 
 ---
 
-## License and credits
+## Known issues & honest limitations
 
-CS Launcher Plus is free software under the **GNU LGPL v3**, a fork of the
-[PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher) family
-([Amethyst](https://github.com/AngelAuraMC/Amethyst-Android)).
-**CS Rust Edition** is **MIT** licensed, derived from [Horizon](https://github.com/horizon-rust/horizon)
-by Ludovic Marie and the Horizon contributors and [Horizon Android](https://github.com/Vasysik/horizon-android)
-by Vasysik; Craft Studio's changes are published under the same license at
-[craftstudioteam/cs-rust-edition-](https://github.com/craftstudioteam/cs-rust-edition-).
+- **Official CL logo:** the black-and-white CL monogram is the official CLEAVE identity. Until the original logo file is added to the repository, the app uses the previous placeholder artwork for the icon/splash. Drop the original logo at `app_pojavlauncher/src/main/res/drawable-nodpi/cl_logo.png` (and the `mipmap-*` icon sizes) to switch — see the About page and release notes.
+- **Xbox profile details** (gamertag/avatar) are shown where the Microsoft identity provides them; not every account exposes them.
+- **OptiFine** support depends on the version being compatible with the selected Minecraft version.
+- **Shaders** on very low-end devices may still be heavy — the launcher warns before enabling them and never forces them.
+- **FPS gains are never guaranteed** — performance profiles change real game settings; results depend on your device.
 
-Every bundled component, author and license is listed in the app under **About › Legal › Open source
-notices**, and in `NOTICE` / `assets/licenses` in this repository. Highlights: OpenJDK (GPL-2.0+CE),
-LWJGL (BSD-3), GLFW / SDL3 (zlib), Holy GL4ES, Mesa/Zink (MIT), LTW (LGPL-3), MobileGlues / CSGE (LGPL-2.1),
-wgpu, winit, e4mc (MIT/Apache-2.0), authlib-injector (AGPL-3, separate program).
+---
 
-Minecraft is a trademark of Mojang Synergies AB / Microsoft. "Craft Studio", "CS Launcher Plus",
-"CS Engine" and "CS Rust Edition" are Craft Studio's. Privacy policy: in the app (About › Privacy
-policy) and in `PRIVACY_POLICY_en` / `PRIVACY_POLICY_hi`.
+## Credits
 
-<div align="center">
-<br>
-<sub>Made with ❤ by CRAFT STUDIO and the open source community.</sub>
-</div>
+- **Creator:** JIGNESHGAMING — YouTube: https://www.youtube.com/@JIGNESH_GAMING-k7j · Instagram: https://www.instagram.com/_jignesh_734 · Discord: https://discord.gg/nyn75Un9MR
+- **PojavLauncher** (PojavLauncherTeam/PojavLauncher) — the legendary open-source engine this project builds on, based on the original Boardwalk concept by zhuowei.
+- **Amethyst** (AngelAuraMC/Amethyst-Android) — the upstream fork providing the launch pipeline and multi-renderer engine (GL4ES, Zink, MobileGlues and more).
+- Third-party components (LWJGL, OpenJDK, SDL, ANGLE, Mesa, etc.) remain under their own licenses. See `NOTICE` and `LICENSE`.
+
+## License
+
+GNU General Public License v3.0 — see [LICENSE](LICENSE).
+
+Minecraft is a trademark of Mojang Synergies AB / Microsoft Corporation. CLEAVE Launcher is an independent community project and is NOT affiliated with, endorsed by, or sponsored by Mojang or Microsoft.

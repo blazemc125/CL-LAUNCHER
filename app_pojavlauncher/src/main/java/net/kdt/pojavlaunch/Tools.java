@@ -117,11 +117,11 @@ import java.util.Map;
 public final class Tools {
     public  static final float BYTE_TO_MB = 1024 * 1024;
     public static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
-    public static String APP_NAME = "CS LAUNCHER PLUS";
+    public static String APP_NAME = "CLEAVE Launcher";
 
     public static final Gson GLOBAL_GSON = new GsonBuilder().setPrettyPrinting().create();
 
-    public static final String URL_HOME = "https://angelauramc.dev/wiki";
+    public static final String URL_HOME = "https://github.com/blazemc125/CL-LAUNCHER";
     public static String NATIVE_LIB_DIR;
     public static String DIR_DATA; //Initialized later to get context
     public static File DIR_CACHE;
@@ -1981,7 +1981,7 @@ public final class Tools {
             new net.kdt.pojavlaunch.ui.CsConfirmDialog(ctx)
                     .kicker("QUIT GAME")
                     .title("Leave this session?")
-                    .message("Minecraft closes immediately — unsaved world progress since the last autosave is lost. You will land back in CS Launcher Plus.")
+                    .message("Minecraft closes immediately — unsaved world progress since the last autosave is lost. You will land back in CLEAVE Launcher.")
                     .detail("force close  \u00b7  back to launcher")
                     .danger("QUIT TO LAUNCHER", () -> quitToLauncher(ctx))
                     .show();
